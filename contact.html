@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request an Estimate | Freedom Energy HVAC</title>
+  <meta name="description" content="Request a free HVAC estimate, energy efficiency check, or system inspection in Weirton, Wheeling, Steubenville and the Ohio Valley. Upload photos of your system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="container">
+    <span>Serving Weirton · Wheeling · Steubenville · the Ohio Valley</span>
+    <span>Call or text: <a class="phone" href="tel:+13046703463">(304) 670-3463</a></span>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <span class="brand-name">Freedom Energy<small>HVAC + Energy Efficiency</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html">Energy Calculator</a></li>
+      <li><a href="installation.html">Installation</a></li>
+      <li><a href="duct-cleaning.html">Ducts &amp; Airflow</a></li>
+      <li><a href="heat-pumps.html">Heat Pumps</a></li>
+      <li><a href="solar.html">Solar + HVAC</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a class="btn btn-orange nav-cta" href="contact.html">Request Estimate</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-hero">
+  <div class="container">
+    <span class="kicker" style="color: var(--orange);">Contact / Estimate</span>
+    <h1>Tell us about your system. We'll tell you the smart move.</h1>
+    <p>Request an estimate, an inspection, or an energy efficiency check. Photos of your equipment help us give you useful answers before we even show up. We usually respond within one business day.</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="calc-layout">
+
+      <form id="estimate-form" class="form-card" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-name">Your name *</label>
+            <input type="text" id="c-name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="c-phone">Phone *</label>
+            <input type="tel" id="c-phone" name="phone" required autocomplete="tel" placeholder="(304) 555-0123">
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input type="email" id="c-email" name="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="c-address">Home address *</label>
+            <input type="text" id="c-address" name="address" required autocomplete="street-address" placeholder="Street, town">
+          </div>
+          <div class="field">
+            <label for="c-service">What do you need? *</label>
+            <select id="c-service" name="service" required>
+              <option value="">Choose one…</option>
+              <option>System replacement estimate</option>
+              <option>Repair — something's not working</option>
+              <option>Energy efficiency check / audit</option>
+              <option>Duct cleaning / sealing / airflow</option>
+              <option>Heat pump / dual fuel consultation</option>
+              <option>Solar + HVAC planning</option>
+              <option>Compare repair vs replacement</option>
+              <option>Not sure — help me figure it out</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-system">Current system type</label>
+            <select id="c-system" name="system">
+              <option value="">Not sure</option>
+              <option>AC + gas furnace</option>
+              <option>Heat pump</option>
+              <option>Dual fuel</option>
+              <option>Mini-split</option>
+              <option>Boiler / other</option>
+              <option>No system yet (new install)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="c-issue">Describe the issue or project</label>
+            <textarea id="c-issue" name="issue" placeholder="e.g. Upstairs never cools, bills jumped this winter, system is 18 years old and loud…"></textarea>
+          </div>
+
+          <div class="field full" id="photos">
+            <label for="photo-upload">Photos of your system <span class="hint">(equipment, nameplate/sticker, thermostat, ductwork — anything helps)</span></label>
+            <div class="upload-box" id="upload-box" role="button" tabindex="0" aria-describedby="upload-hint">
+              <strong>Click to add photos</strong> or drag &amp; drop them here<br>
+              <span class="hint" id="upload-hint">JPG, PNG, HEIC — up to 10 files</span>
+            </div>
+            <input type="file" id="photo-upload" accept="image/*" multiple style="display:none;">
+            <ul class="upload-list" id="upload-list"></ul>
+          </div>
+
+          <div class="field">
+            <label for="c-day">Preferred day</label>
+            <select id="c-day" name="preferred_day">
+              <option value="">No preference</option>
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+              <option>Thursday</option><option>Friday</option><option>Saturday</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-time">Preferred time</label>
+            <select id="c-time" name="preferred_time">
+              <option value="">No preference</option>
+              <option>Morning (8–12)</option>
+              <option>Afternoon (12–4)</option>
+              <option>Evening (4–7)</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <button type="submit" class="btn btn-orange btn-lg btn-block">Send My Request</button>
+            <p class="form-note">We'll only use your info to respond to this request. No spam, no reselling your number.</p>
+          </div>
+        </div>
+      </form>
+
+      <div id="form-error" class="form-success" style="display:none; border-color: var(--red);">
+        <h3 style="color: var(--red);">Something went wrong sending your request</h3>
+        <p>Please call or text us instead: <a href="tel:+13046703463"><strong>(304) 670-3463</strong></a> — we'll take it from there.</p>
+      </div>
+
+      <div id="form-success" class="form-success" style="display:none;">
+        <h3>Request received!</h3>
+        <p>Thanks — we'll get back to you within one business day. If it's urgent, call or text <a href="tel:+13046703463"><strong>(304) 670-3463</strong></a>.</p>
+      </div>
+
+      <div>
+        <div class="card featured">
+          <h3>Prefer to just call?</h3>
+          <p>Sometimes a two-minute conversation answers everything.</p>
+          <p class="mt-2" style="font-family: var(--font-head); font-size: 1.9rem; color: var(--navy);"><a href="tel:+13046703463" style="color: inherit;">(304) 670-3463</a></p>
+          <p class="hint">Call or text · Weirton, WV</p>
+        </div>
+        <div class="card mt-2">
+          <h3>What happens next</h3>
+          <ol style="padding-left: 20px; color: var(--gray-text);">
+            <li style="padding: 5px 0;">We review your request and photos.</li>
+            <li style="padding: 5px 0;">We call or text to ask any follow-up questions and set a time.</li>
+            <li style="padding: 5px 0;">We visit, measure, and give you honest options in writing.</li>
+          </ol>
+        </div>
+        <div class="card mt-2">
+          <h3>Financing available</h3>
+          <p>System replacement doesn't have to mean paying it all at once — ask about monthly payment options when we quote your job.</p>
+        </div>
+        <div class="card mt-2">
+          <h3>Not ready to talk yet?</h3>
+          <p>Run your numbers privately first — no name or contact info required.</p>
+          <a class="btn btn-outline btn-block mt-2" href="calculator.html">Check My HVAC Energy Cost</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Freedom Energy HVAC</h4>
+        <p>A Runkle Construction company. Heating, cooling, ductwork, energy audits, and solar planning for the Ohio Valley.</p>
+        <p class="footer-tagline">Affordable comfort. Smarter energy. One practical improvement at a time.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="installation.html">HVAC Installation</a></li>
+          <li><a href="duct-cleaning.html">Duct Cleaning &amp; Repair</a></li>
+          <li><a href="heat-pumps.html">Heat Pumps &amp; Dual Fuel</a></li>
+          <li><a href="solar.html">Solar + HVAC</a></li>
+          <li><a href="calculator.html">Energy Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Request an Estimate</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="https://runkle-construction-wv.netlify.app/">Runkle Construction</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Weirton, WV</li>
+          <li><a href="tel:+13046703463">(304) 670-3463</a></li>
+          <li>Serving Weirton, Wheeling, Steubenville &amp; the Ohio Valley</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>WV Contractor License #TBD · Licensed &amp; Insured</span>
+      <span>© <span id="year"></span> Runkle Construction — HVAC Division. All rights reserved.</span>
+      <span>Building Comfort. Creating Freedom. Saving Energy.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

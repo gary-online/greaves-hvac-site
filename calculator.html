@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HVAC Energy Cost Calculator | Freedom Energy HVAC</title>
+  <meta name="description" content="Free HVAC energy calculator: estimate your current heating and cooling cost, potential savings from an upgrade, and your smartest next step.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="container">
+    <span>Serving Weirton · Wheeling · Steubenville · the Ohio Valley</span>
+    <span>Call or text: <a class="phone" href="tel:+13046703463">(304) 670-3463</a></span>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <span class="brand-name">Freedom Energy<small>HVAC + Energy Efficiency</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="calculator.html" class="active">Energy Calculator</a></li>
+      <li><a href="installation.html">Installation</a></li>
+      <li><a href="duct-cleaning.html">Ducts &amp; Airflow</a></li>
+      <li><a href="heat-pumps.html">Heat Pumps</a></li>
+      <li><a href="solar.html">Solar + HVAC</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn btn-orange nav-cta" href="contact.html">Request Estimate</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="page-hero">
+  <div class="container">
+    <span class="kicker" style="color: var(--orange);">Free tool · no signup · about 2 minutes</span>
+    <h1>HVAC Energy Cost Calculator</h1>
+    <p>Answer what you know — skip what you don't. We'll estimate your current heavy-season operating cost, what a modern high-efficiency system would cost to run, and the smartest next step for your home. Estimates only; a real visit confirms real numbers.</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="calc-layout">
+
+      <!-- ============ FORM ============ -->
+      <form id="calc-form" class="form-card" novalidate>
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="sqft">Home square footage *</label>
+            <input type="number" id="sqft" min="300" max="10000" placeholder="e.g. 1800" required>
+          </div>
+
+          <div class="field">
+            <label for="system-type">Current system type *</label>
+            <select id="system-type" required>
+              <option value="ac_furnace" selected>AC + gas furnace</option>
+              <option value="heat_pump">Heat pump (all-electric)</option>
+              <option value="dual_fuel">Dual fuel (heat pump + gas furnace)</option>
+              <option value="mini_split">Mini-split(s)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="system-age">System age *</label>
+            <select id="system-age" required>
+              <option value="0-5">0–5 years</option>
+              <option value="6-10">6–10 years</option>
+              <option value="11-15" selected>11–15 years</option>
+              <option value="16-20">16–20 years</option>
+              <option value="20+">Over 20 years</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="hours">Hours per day the system runs *</label>
+            <select id="hours" required>
+              <option value="4">About 4</option>
+              <option value="8" selected>About 8</option>
+              <option value="12">About 12</option>
+              <option value="16">About 16</option>
+              <option value="24">Nearly all day</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="seer">SEER / SEER2 rating <span class="hint">(if known)</span></label>
+            <input type="number" id="seer" min="6" max="30" step="0.5" placeholder="Leave blank if unsure">
+          </div>
+
+          <div class="field gas-only">
+            <label for="afue">Furnace efficiency (AFUE %) <span class="hint">(if known)</span></label>
+            <input type="number" id="afue" min="50" max="99" placeholder="e.g. 80">
+          </div>
+
+          <div class="field">
+            <label for="elec-rate">Electric rate ($/kWh) <span class="hint">(from your bill)</span></label>
+            <input type="number" id="elec-rate" min="0.05" max="0.60" step="0.001" placeholder="Default: 0.14">
+          </div>
+
+          <div class="field gas-only">
+            <label for="gas-rate">Gas rate ($/therm) <span class="hint">(if you use gas)</span></label>
+            <input type="number" id="gas-rate" min="0.3" max="5" step="0.01" placeholder="Default: 1.30">
+          </div>
+
+          <div class="field">
+            <label for="elec-bill">Average monthly electric bill ($)</label>
+            <input type="number" id="elec-bill" min="0" max="2000" placeholder="Optional — improves accuracy">
+          </div>
+
+          <div class="field">
+            <label for="heat-bill">Average heating-season bill ($)</label>
+            <input type="number" id="heat-bill" min="0" max="2000" placeholder="Optional — improves accuracy">
+          </div>
+
+          <div class="field">
+            <label for="ducts">Duct condition</label>
+            <select id="ducts">
+              <option value="unknown" selected>Not sure</option>
+              <option value="sealed">Sealed / in good shape</option>
+              <option value="some_leaks">Probably some leaks</option>
+              <option value="leaky">Known leaks / disconnected runs</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter">Filter condition</label>
+            <select id="filter">
+              <option value="unknown" selected>Not sure</option>
+              <option value="clean">Recently changed</option>
+              <option value="dirty">Probably dirty / can't remember</option>
+            </select>
+          </div>
+
+          <fieldset class="field-group full">
+            <legend>Comfort problems (check any that apply)</legend>
+            <div class="check-row"><input type="checkbox" name="problems" value="hot_cold_rooms" id="p1"><label for="p1">Hot rooms / cold rooms</label></div>
+            <div class="check-row"><input type="checkbox" name="problems" value="weak_airflow" id="p2"><label for="p2">Weak airflow at vents</label></div>
+            <div class="check-row"><input type="checkbox" name="problems" value="humidity" id="p3"><label for="p3">Humidity / sticky air</label></div>
+            <div class="check-row"><input type="checkbox" name="problems" value="freezing_lines" id="p4"><label for="p4">Freezing refrigerant lines</label></div>
+            <div class="check-row"><input type="checkbox" name="problems" value="high_bills" id="p5"><label for="p5">Bills feel too high</label></div>
+          </fieldset>
+
+          <div class="full">
+            <button type="submit" class="btn btn-orange btn-lg btn-block">Calculate My Energy Cost</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- ============ RESULTS ============ -->
+      <div class="calc-results" id="calc-results" aria-live="polite">
+        <div class="result-card">
+          <h3>Your Estimate</h3>
+          <p class="result-sub">Heavy-use season (worst months of summer or winter)</p>
+
+          <div id="results-empty" class="result-empty">
+            Fill in the form and hit <strong>Calculate</strong>.<br>
+            The more you know, the tighter the estimate — but defaults work fine.
+          </div>
+
+          <div id="results-body" style="display:none;">
+            <div class="result-row">
+              <span class="result-label">Current HVAC operating cost</span>
+              <span class="result-value cost" id="r-now">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">With a high-efficiency system</span>
+              <span class="result-value" id="r-new">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Estimated monthly savings</span>
+              <span class="result-value save" id="r-save-mo">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Estimated yearly savings</span>
+              <span class="result-value save" id="r-save-yr">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Typical payback range</span>
+              <span class="result-value" id="r-payback">—</span>
+            </div>
+
+            <div class="savings-bar-wrap">
+              <div class="savings-bar-label"><span>Current system</span><span id="bar-now-label"></span></div>
+              <div class="savings-bar"><div class="fill-now" id="bar-now"></div></div>
+            </div>
+            <div class="savings-bar-wrap">
+              <div class="savings-bar-label"><span>High-efficiency system</span><span id="bar-new-label"></span></div>
+              <div class="savings-bar"><div class="fill-new" id="bar-new"></div></div>
+            </div>
+
+            <p class="result-sub mt-2" id="r-narrative" style="font-size: 0.93rem; line-height: 1.55;"></p>
+
+            <a class="btn btn-orange btn-block mt-2" href="contact.html">Request a Free Estimate</a>
+          </div>
+        </div>
+
+        <div class="next-steps-card" id="next-steps-card">
+          <h4>Suggested Next Steps</h4>
+          <ol id="r-steps">
+            <li>Run the calculator to get personalized suggestions.</li>
+          </ol>
+        </div>
+
+        <p class="calc-disclaimer">* These are planning estimates based on typical equipment performance, Ohio Valley climate assumptions, and the information you entered. Actual costs depend on insulation, windows, thermostat habits, weather, and equipment condition. A free in-home energy check gives you measured numbers.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="band-gray cta-band">
+  <div class="container">
+    <h2>Want the real numbers, not estimates?</h2>
+    <p>We'll check your equipment, ducts, airflow, and utility bills in person — and tell you honestly whether repair, tune-up, or replacement is your smartest move.</p>
+    <div class="actions">
+      <a class="btn btn-orange btn-lg" href="contact.html">Schedule an Energy Efficiency Check</a>
+      <a class="btn btn-outline btn-lg" href="contact.html#photos">Upload Photos of My System</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Freedom Energy HVAC</h4>
+        <p>A Runkle Construction company. Heating, cooling, ductwork, energy audits, and solar planning for the Ohio Valley.</p>
+        <p class="footer-tagline">Affordable comfort. Smarter energy. One practical improvement at a time.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="installation.html">HVAC Installation</a></li>
+          <li><a href="duct-cleaning.html">Duct Cleaning &amp; Repair</a></li>
+          <li><a href="heat-pumps.html">Heat Pumps &amp; Dual Fuel</a></li>
+          <li><a href="solar.html">Solar + HVAC</a></li>
+          <li><a href="calculator.html">Energy Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Request an Estimate</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="https://runkle-construction-wv.netlify.app/">Runkle Construction</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Weirton, WV</li>
+          <li><a href="tel:+13046703463">(304) 670-3463</a></li>
+          <li>Serving Weirton, Wheeling, Steubenville &amp; the Ohio Valley</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>WV Contractor License #TBD · Licensed &amp; Insured</span>
+      <span>© <span id="year"></span> Runkle Construction — HVAC Division. All rights reserved.</span>
+      <span>Building Comfort. Creating Freedom. Saving Energy.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/calculator.js"></script>
+</body>
+</html>
